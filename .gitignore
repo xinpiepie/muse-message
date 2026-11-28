@@ -1,0 +1,13 @@
+# 真实配置与运行期文件绝不进仓库
+config.json
+*.log
+*.db
+*.db-journal
+__pycache__/
+*.pyc
+inbox/
+outbox/
+sent/
+state.json
+hook-state.json
+nohup.log

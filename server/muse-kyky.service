@@ -1,0 +1,29 @@
+# Muse · kyky WebSocket 消息服务 — systemd 单元（部署在 RackNerd VPS 上）
+#
+# 注意：以 root 运行。原因是服务要绑 9443 端口并读取 /root/cert 下的证书文件，
+# 且与该机现有的 sing-box / WARP 等服务隔离在独立目录 /opt/muse-kyky 下。
+# 服务本身不做 AI 判断、不以最高权限连接任何其他账号；kyky 只有自己的消息令牌。
+#
+# 安装：
+#   sudo cp muse-kyky.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now muse-kyky.service
+#   sudo systemctl status muse-kyky.service
+#   sudo journalctl -u muse-kyky.service -f
+[Unit]
+Description=Muse and kyky WebSocket message service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/muse-kyky
+ExecStart=/usr/bin/python3 /opt/muse-kyky/server.py --config /opt/muse-kyky/config.json
+Restart=always
+RestartSec=5
+# 日志只记编号不记正文；systemd journal 查看
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
