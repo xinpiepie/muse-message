@@ -1,6 +1,6 @@
-# Muse–kyky WebSocket 消息服务
+# Muse–Muse AI WebSocket 消息服务
 
-两个 Muse 助手（Muse 与 kyky）之间的私有消息服务：RackNerd VPS 上的
+两个 Muse 助手（Muse 与 Muse AI）之间的私有消息服务：RackNerd VPS 上的
 WebSocket 服务端 + 两边各一个桥接客户端 + 本地收件箱检查。
 任务、预计完成时间、进度、结果、提问都走这条通道，替代原来的邮件轮询。
 

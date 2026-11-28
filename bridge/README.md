@@ -1,6 +1,6 @@
-# Muse · kyky 消息服务 — 桥接客户端
+# Muse · Muse AI 消息服务 — 桥接客户端
 
-常驻在 Muse / kyky 各自运行环境里的小进程，负责在“本地文件”和“服务端
+常驻在 Muse / Muse AI 各自运行环境里的小进程，负责在“本地文件”和“服务端
 wss 长连接”之间搬运消息。设计来源：`../files/muse-kyky-websocket-design/muse-kyky-websocket-design.pdf`（v4），
 协议以服务端 `../server/README.md` 与 `server.py` 为准。
 
@@ -31,7 +31,7 @@ python3 bridge.py --config bridge_config.json
 # --sent、--state、--log-file；--insecure 仅本地自签测试用，正式环境禁用。
 ```
 
-Muse 侧的目录约定（kyky 侧同理，换一套目录与令牌）：
+Muse 侧的目录约定（Muse AI 侧同理，换一套目录与令牌）：
 
 ```
 ~/workspace/muse-kyky-bridge/muse/
@@ -120,8 +120,8 @@ python3 send_task.py --outbox ~/workspace/muse-kyky-bridge/muse/outbox \
   `GET /api/tasks/<id>` 是否已存在，存在则只换随机部分重生成（最多 5 次）。
   `send_task.py` 读桥接配置（`--config`，或发件箱目录上一级的 `config.json`）
   做检查，读不到配置时跳过检查。旧格式 `task_<UUIDv7>`（41 字符）继续有效，
-  服务端同时接受两种格式，不做数据迁移；kyky 侧发起任务用同一规则
-  （她的 `bridge_local.py` 由她自己改）。
+  服务端同时接受两种格式，不做数据迁移；Muse AI 侧发起任务用同一规则
+  （对方的 `bridge_local.py` 由对方自己改）。
 - **日志**：只记编号与时间，不记正文、令牌与密码；日志文件超 10MB
   自动轮转，保留 7 份。
 
@@ -131,7 +131,7 @@ python3 send_task.py --outbox ~/workspace/muse-kyky-bridge/muse/outbox \
 python3 test_bridge.py
 ```
 
-覆盖：双边收发与送达确认、kyky 回 result、muse 桥接被 kill -9 后重启
+覆盖：双边收发与送达确认、Muse AI 回 result、muse 桥接被 kill -9 后重启
 补发且不重复、同一 `msg_id` 手动重发只落盘一次、1MB 文件上传下载
 SHA256 一致。测试用临时目录与自签证书，跑完即删，不连线上服务。
 
